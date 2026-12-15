@@ -3,47 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>XX研究团队数据共享页</title>
+  <title>Shuli Zhou-research data</title>
   <style>
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
-      max-width: 760px;
-      margin: 40px auto;
-      padding: 0 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
       line-height: 1.8;
-      color: #333;
+      color: #222;
+      background: #fafafa;
     }
-    h1 { color: #1a5fb4; }
-    .box {
-      background: #f5f7fa;
+    header {
+      border-bottom: 2px solid #1a5fb4;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 28px;
+      color: #1a5fb4;
+      margin: 0 0 10px;
+    }
+    .intro {
+      font-size: 14px;
+      color: #555;
+      text-align: justify;
+    }
+    h2 {
+      font-size: 20px;
+      color: #1a5fb4;
+      margin-top: 36px;
       border-left: 4px solid #1a5fb4;
-      padding: 16px 20px;
-      margin: 20px 0;
+      padding-left: 10px;
     }
-    a { color: #1a5fb4; }
+    .data-card {
+      background: #fff;
+      border: 1px solid #e3e6ea;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .data-card h3 {
+      margin-top: 0;
+      font-size: 18px;
+      color: #1f2937;
+    }
+    .label {
+      font-weight: 600;
+      color: #374151;
+    }
+    .sample-box {
+      background: #f3f5f8;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 8px 0 16px;
+      font-size: 14px;
+      color: #444;
+      white-space: pre-wrap;
+    }
+    .download-btn {
+      display: inline-block;
+      background: #1a5fb4;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    .download-btn:hover {
+      background: #154a8a;
+    }
+    .notice {
+      font-size: 13px;
+      color: #666;
+      background: #fff8e6;
+      border-left: 4px solid #f0ad4e;
+      padding: 10px 14px;
+      margin-top: 28px;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 13px;
+      color: #888;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
-  <h1>XX研究团队</h1>
 
-  <h2>团队简介</h2>
-  <p>这里写团队简介：研究方向、成员、合作单位等。不要放身份证号、电话、未脱敏敏感数据。</p>
+  <header>
+    <h1>Shuli Zhou-research data</h1>
+    <p class="intro">
+      主要研究方向为时空间行为与规划、大数据挖掘与分析、地理信息科学与应用等。在《Cities》、《Habitat International》、《Applied Geography》、《Geohealth》、《Journal of Transport &amp; Health》、《地理学报》、《地理研究》、《地理科学进展》等期刊发表论文数篇，获专利授权1项，软件著作权2项。目前主持国家自然科学基金青年项目1项、教育部人文社科项目1项、广东省科技计划项目1项、广州市科技计划项目1项，参与多项国家级科研项目；担任多个SCI和SSCI期刊审稿人。
+    </p>
+  </header>
 
-  <h2>研究数据下载</h2>
-  <div class="box">
-    <p><strong>数据集一：XXX数据</strong></p>
-    <p>云盘链接：<a href="这里替换成你的云盘分享链接">点击下载</a></p>
-    <p>提取码：xxxx</p>
-    <p>说明：数据版本、更新时间、使用许可等。</p>
+  <h2>研究数据列表</h2>
+
+  <!-- 数据一 -->
+  <div class="data-card">
+    <h3>骑手配送轨迹数据</h3>
+    <p><span class="label">数据简介：</span>这里填写数据一的基本介绍，包括数据内容、时间范围、空间范围、用途说明等。</p>
+    <p><span class="label">数据样本示例：</span></p>
+    <div class="sample-box">这里可以放几行样本说明或字段示例，例如：
+字段1：xxx
+字段2：xxx
+字段3：xxx
+（也可以换成样本图片链接或表格截图说明）</div>
+    <a class="download-btn"
+       href="agreement.html?data=%E6%95%B0%E6%8D%AE%E4%B8%80%EF%BC%9A%E8%BF%99%E9%87%8C%E5%A1%AB%E5%86%99%E6%95%B0%E6%8D%AE%E5%90%8D%E7%A7%B0"
+       target="_blank">
+      数据下载（需签署使用协议）
+    </a>
   </div>
 
-  <div class="box">
-    <p><strong>数据集二：XXX数据</strong></p>
-    <p>云盘链接：<a href="这里替换成你的云盘分享链接">点击下载</a></p>
-    <p>提取码：yyyy</p>
+  <!-- 数据二 -->
+  <div class="data-card">
+    <h3>快递员时空轨迹数据</h3>
+    <p><span class="label">数据简介：</span>这里填写数据二的基本介绍，包括数据内容、时间范围、空间范围、用途说明等。</p>
+    <p><span class="label">数据样本示例：</span></p>
+    <div class="sample-box">这里可以放几行样本说明或字段示例，例如：
+字段1：xxx
+字段2：xxx
+字段3：xxx</div>
+    <a class="download-btn"
+       href="agreement.html?data=%E6%95%B0%E6%8D%AE%E4%BA%8C%EF%BC%9A%E8%BF%99%E9%87%8C%E5%A1%AB%E5%86%99%E6%95%B0%E6%8D%AE%E5%90%8D%E7%A7%B0"
+       target="_blank">
+      数据下载（需签署使用协议）
+    </a>
   </div>
 
-  <h2>联系方式</h2>
-  <p>合作联系：你的邮箱或团队公共邮箱。</p>
+  <div class="notice">
+    说明：点击“数据下载”后会进入《数据使用协议》页面。申请人需填写相关信息并提交协议，管理员审核后会将对应数据发送至申请人邮箱。
+  </div>
+
+  <footer>
+    © Shuli Zhou-research data
+  </footer>
+
 </body>
 </html>
