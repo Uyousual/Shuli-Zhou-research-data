@@ -7,7 +7,7 @@
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif;
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 28px 18px 60px;
       line-height: 1.75;
@@ -86,7 +86,19 @@
       font-family: inherit;
     }
     textarea {
-      min-height: 70px;
+      min-height: 78px;
+      resize: vertical;
+    }
+    .inline-date {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .inline-date input {
+      width: auto;
+      flex: 1;
+      min-width: 140px;
     }
     .checkbox-row {
       display: flex;
@@ -97,6 +109,26 @@
     }
     .checkbox-row input {
       margin-top: 4px;
+    }
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      margin: 6px 0 10px;
+      font-size: 14px;
+    }
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 400;
+      margin-bottom: 0;
+    }
+    .checkbox-group input {
+      margin: 0;
+    }
+    .other-input {
+      margin-top: 8px;
     }
     button {
       background: #1a5fb4;
@@ -134,10 +166,10 @@
   </div>
 
   <div class="notice">
-    请先阅读下方协议条款，再填写并提交。提交后协议内容会发送至管理员邮箱，审核通过后向您发送数据。
+    请完整填写以下申请表并阅读“申请人承诺”，提交后协议内容会发送至管理员邮箱，审核通过后向您发送数据。
   </div>
 
-  <form action="https://formsubmit.co/839840193@qq.com" method="POST">
+  <form action="https://formsubmit.co/你的QQ邮箱@qq.com" method="POST">
     <!-- FormSubmit 配置 -->
     <input type="hidden" name="_subject" value="【数据使用协议申请】Shuli Zhou-research data">
     <input type="hidden" name="_captcha" value="false">
@@ -155,86 +187,163 @@
           <input type="tel" name="联系电话" required>
         </td>
       </tr>
+
       <tr>
         <td>所属单位</td>
         <td>
           <input type="text" name="所属单位" required>
         </td>
-        <td>年级专业 / 身份</td>
+        <td>年级专业</td>
         <td>
           <input type="text" name="年级专业" placeholder="如：2024级博士研究生 / 教师">
         </td>
       </tr>
+
       <tr>
-        <td>接收数据邮箱</td>
-        <td colspan="3">
-          <input type="email" name="接收数据邮箱" required>
+        <td>指导老师</td>
+        <td>
+          <input type="text" name="指导老师" placeholder="如无指导老师可填写“无”">
+        </td>
+        <td>指导老师联系电话</td>
+        <td>
+          <input type="tel" name="指导老师联系电话" placeholder="如无指导老师可填写“无”">
         </td>
       </tr>
+
+      <tr>
+        <td>指导老师所属单位</td>
+        <td colspan="3">
+          <input type="text" name="指导老师所属单位" placeholder="如无指导老师可填写“无”">
+        </td>
+      </tr>
+
       <tr>
         <td>申请使用数据名称</td>
-        <td colspan="3">
-          <input type="text" id="dataName" name="申请使用数据名称" required>
+        <td>
+          <input type="text"
+                 id="dataName"
+                 name="申请使用数据名称"
+                 list="dataList"
+                 placeholder="请选择或填写数据名称"
+                 required>
+          <datalist id="dataList">
+            <option value="外卖骑手手机轨迹大数据"></option>
+            <option value="快递员手机轨迹大数据"></option>
+            <option value="外卖骑手非正式社会控制问卷调查"></option>
+            <option value="快递员非正式社会控制问卷调查"></option>
+          </datalist>
+        </td>
+        <td>申请使用数据格式</td>
+        <td>
+          <input type="text" name="申请使用数据格式" placeholder="如：CSV / Excel / SHP / 问卷数据等" required>
         </td>
       </tr>
+
       <tr>
-        <td>申请使用期限</td>
+        <td>申请使用数据期限</td>
         <td colspan="3">
-          <input type="date" name="使用开始日期" required>
-          至
-          <input type="date" name="使用结束日期" required>
+          <div class="inline-date">
+            <input type="date" name="使用开始日期" required>
+            <span>至</span>
+            <input type="date" name="使用结束日期" required>
+          </div>
         </td>
       </tr>
+
       <tr>
-        <td>电子照片 / 签字附件</td>
+        <td>申请使用数据详细说明</td>
         <td colspan="3">
-          <input type="file" name="电子照片或签字附件" accept="image/*,.pdf">
-          <div class="hint">可选。可上传学生证/工作证照片或手写签字扫描件；如免费表单对附件有限制，也可只填写文字信息，后续邮件补充。</div>
+          <textarea name="申请使用数据详细说明"
+                    placeholder="请详细说明需要的数据内容、字段、时间范围、空间范围、样本量或其他具体要求。"
+                    required></textarea>
+        </td>
+      </tr>
+
+      <tr>
+        <td>数据使用目的</td>
+        <td colspan="3">
+          <textarea name="数据使用目的"
+                    placeholder="请说明数据具体用于什么研究、论文、项目或其他用途。"
+                    required></textarea>
+        </td>
+      </tr>
+
+      <tr>
+        <td>预期成果</td>
+        <td colspan="3">
+          <div class="checkbox-group">
+            <label>
+              <input type="checkbox" name="预期成果" value="合作发表论文">
+              合作发表论文
+            </label>
+            <label>
+              <input type="checkbox" name="预期成果" value="合作申请专利">
+              合作申请专利
+            </label>
+            <label>
+              <input type="checkbox" name="预期成果" value="合作申请软件著作权">
+              合作申请软件著作权
+            </label>
+            <label>
+              <input type="checkbox" name="预期成果" value="其他">
+              其他
+            </label>
+          </div>
+          <div class="other-input">
+            <input type="text"
+                   name="其他情况说明"
+                   placeholder="若预期成果选择“其他”，请在此详细说明；未选择可留空。">
+          </div>
         </td>
       </tr>
     </table>
 
     <div class="terms">
-      <p><strong>服务器使用及保密协议条款：</strong></p>
-      <p>① 申请人应自觉维护公共安全地理信息分析中心的权益，严格遵守中心服务器使用的管理条例和中心数据使用的保密规定。</p>
-      <p>② 申请人同意并承诺，按照服务器使用说明规范操作。</p>
-      <p>③ 申请人同意并承诺，对所有保密信息予以严格保密，不违规记录、存储、复制中心秘密信息，不违规留存中心秘密载体。</p>
-      <p>④ 对于中心服务器登录密码，只限申请人本人使用，不得外传。使用数据时如需他人协助，协助者也应签署本保密协议条款。</p>
-      <p>⑤ 对于使用或者接手的中心数据，只限个人使用，不得外传。</p>
-      <p>⑥ 未经中心审查批准，申请人不得擅自发表涉及未公开工作内容的文章、著述。</p>
-      <p>⑦ 申请人同意并承诺，在申请拷出文件时应详细列出申请拷出的数据名称，不得夹带违规文档。</p>
+      <p><strong>申请人承诺：</strong></p>
+      <p>①严格遵守《广州大学公共安全地理信息分析中心数据使用管理办法》。</p>
+      <p>②对于使用或者接手的中心数据，承担保密责任，不复制不外传。</p>
+      <p>③未经中心审查批准，不擅自发表涉及未公开工作内容的文章、著述。</p>
+      <p>④所有数据仅用于上述研究使用，绝不用于除上述研究目的以外的其他研究。</p>
+      <p>⑤不违规记录、存储、复制中心秘密信息，不违规留存中心秘密载体。</p>
+      <p>⑥不以任何方式泄露所接触和知悉的中心秘密。</p>
       <p><strong>如违反上述承诺，本人承担相应法律责任。</strong></p>
     </div>
 
     <div class="field">
       <label>申请人签字（电子签名）</label>
-      <input type="text" name="申请人签字" placeholder="请输入申请人姓名作为电子签名" required>
+      <input type="text"
+             name="申请人签字"
+             placeholder="请输入申请人姓名作为电子签名"
+             required>
     </div>
 
     <div class="field">
       <label>指导老师签字（如有）</label>
-      <input type="text" name="指导老师签字" placeholder="如无指导老师可留空">
+      <input type="text"
+             name="指导老师签字"
+             placeholder="如无指导老师可留空">
     </div>
 
     <div class="checkbox-row">
       <input type="checkbox" name="同意协议" value="是" required>
-      <span>我已完整阅读并同意上述《数据使用协议》全部条款，承诺遵守相关规定。</span>
+      <span>我已完整阅读并同意上述《数据使用协议》及“申请人承诺”全部内容。</span>
     </div>
 
     <button type="submit">提交协议并申请数据</button>
   </form>
 
   <script>
-    // 从网址读取数据名称并自动填充
     (function () {
       const params = new URLSearchParams(window.location.search);
+
+      // 从主页跳转时自动带入数据名称
       const data = params.get("data");
       const input = document.getElementById("dataName");
       if (data && input) {
         input.value = data;
       }
 
-      // 如果提交后返回本页，显示成功提示
+      // 提交返回后显示成功提示
       if (params.get("submitted") === "1") {
         document.getElementById("successBox").style.display = "block";
         window.scrollTo(0, 0);
